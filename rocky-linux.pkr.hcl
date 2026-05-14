@@ -79,17 +79,7 @@ build {
     inline = [
       "sudo sed -i 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config",
       "sudo systemctl disable --now firewalld",
-      "sudo dnf install -y qemu-guest-agent",
-      "sudo systemctl enable qemu-guest-agent",
-    ]
-  }
-
-  provisioner "shell" {
-    inline = [
       "sudo rm -f /etc/ssh/ssh_host_*",
-      "sudo truncate -s 0 /etc/machine-id",
-      "sudo rm -f /var/lib/dbus/machine-id",
-      "sudo ln -s /etc/machine-id /var/lib/dbus/machine-id",
       "sudo sync",
     ]
   }
